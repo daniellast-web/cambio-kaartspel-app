@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8">
 <title>Cambio puntenteller</title>
-<meta name="claude:search" content="Puntenteller voor het kaartspel Cambio (ook Cabo of Golf), gespeeld met echte kaarten. Vul spelers in, noteer per ronde de punten of tik de kaarten aan, en zie wie de laagste score heeft. Een ranking met statistieken houdt over alle potjes bij wie het vaakst wint. In de sfeer van een reis door Chili en Argentinië: een berglandschap dat met de tijd van de dag meekleurt, met de spelers als witte speelkaarten. Scorebord, scoreblok, score keeper.">
+<meta name="claude:search" content="Puntenteller voor het kaartspel Cambio (ook Cabo of Golf), gespeeld met echte kaarten. Vul spelers in, noteer per ronde de punten of tik de kaarten aan, en zie wie de laagste score heeft. Per potje geef je voor elke speler op een schaal van 1 tot 10 aan hoe dronken die is. Een ranking met statistieken per speler houdt over alle potjes bij wie het vaakst wint. In de sfeer van een reis door Chili en Argentinië: een berglandschap dat met de tijd van de dag meekleurt, met de spelers als witte speelkaarten. Scorebord, scoreblok, score keeper.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Alegreya:wght@800&display=swap">
 <style>
@@ -126,13 +126,24 @@ dialog>.sm{margin:6px 0 14px;font-size:15px}
 ul{list-style:none;margin:10px 0 0;padding:0}li{padding:12px 0;border-top:1px solid var(--line)}
 #log li{display:flex;gap:10px;align-items:center}#log li div{flex:1}
 
+button.who{display:inline-flex;justify-content:flex-start;min-height:44px;padding:0;gap:0;background:none;box-shadow:none;text-align:left}button.who:active{transform:scale(.97);box-shadow:none}
+.who .u{width:16px;height:16px;margin-left:6px;opacity:.55}.pc .who{min-height:32px}.pc .who::after{content:"";position:absolute;inset:-300px -40px -80px}.pc{overflow:hidden}.pc.top{overflow:clip;overflow-clip-margin:0}
+.rank .form{margin-top:4px}.star{color:var(--mute)}.star[aria-pressed=true]{color:#d18f0a}.star[aria-pressed=true] .u{fill:var(--gold)}
+#names .row{gap:7px}#names .nm{flex:none}#names .nm .ic{margin-right:0}
+.lv{margin-left:auto;font-weight:400;text-align:right;padding-left:8px}
+.ten{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 6px}.ten button{padding:0;min-height:44px;font-size:17px}.ten .on{background:light-dark(#f0c9d3,#5e2438)}.ten [aria-pressed=true]{background:#8d1b3d;color:#fff;box-shadow:0 3px 0 #5b0d25}
+h3{font:700 17px/1.3 Figtree,system-ui,sans-serif;margin:24px 0 8px}#pt{font-family:Alegreya,Georgia,serif;font-weight:800;display:flex;align-items:center}#pt .ic{width:52px;height:52px;margin-right:12px}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;font-size:14px;line-height:1.3;color:var(--mute)}.big b{display:block;font-size:30px;line-height:1.15;color:var(--ink)}
+.zn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;margin-bottom:14px}.zn .bar{width:100%;margin-top:5px}.zn .bar i{background:var(--gold)}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}dd{margin:0;font-weight:700;text-align:right}dd .sm{font-weight:400}
+
 /* Slot: de vuurtoren bij Ushuaia */
 footer{margin-top:auto;position:relative;color:#fff}footer svg{display:block;width:100%;height:clamp(150px,24vw,220px)}
 footer p{margin:0;padding:0 16px 22px;text-align:center;background:#03202b;font-size:14px;color:#c4dbe0}
 .fl{position:fixed;z-index:5;top:-20px;width:10px;height:16px;border-radius:2px;pointer-events:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
 </style></head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="6" width="11" height="15" rx="2"/><path d="M9 3h9a2 2 0 0 1 2 2v12"/></symbol><symbol id="i-peak" viewBox="0 0 24 24"><path d="M2 20 9 7l4 7 3-5 6 11zM9 7V2l5 2-5 2"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/></symbol><symbol id="i-new" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5"/></symbol><symbol id="i-horn" viewBox="0 0 24 24"><path d="M4 10v4h4l9 5V5l-9 5zM20 10v4"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5h12v14H9l-6-7zM12 9.500l5 5M17 9.500l-5 5"/></symbol><symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="6" width="11" height="15" rx="2"/><path d="M9 3h9a2 2 0 0 1 2 2v12"/></symbol><symbol id="i-peak" viewBox="0 0 24 24"><path d="M2 20 9 7l4 7 3-5 6 11zM9 7V2l5 2-5 2"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/></symbol><symbol id="i-new" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5"/></symbol><symbol id="i-horn" viewBox="0 0 24 24"><path d="M4 10v4h4l9 5V5l-9 5zM20 10v4"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5h12v14H9l-6-7zM12 9.500l5 5M17 9.500l-5 5"/></symbol><symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.700 5.800 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.8z"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-glass" viewBox="0 0 24 24"><path d="M5 7h11l-1 14H6zM16 10h4v7h-4.500M5 7a3 3 0 0 1 4-3 4 4 0 0 1 7 3M9 11v6M12 11v6"/></symbol></svg>
 <div class="scene" id="scene"><svg class="land" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs><linearGradient id="g1" x2="0" y2="1"><stop offset=".12" style="stop-color:var(--s1)"/><stop offset=".55" style="stop-color:var(--s2)"/><stop offset=".85" style="stop-color:var(--s3)"/></linearGradient><linearGradient id="g2" x2="0" y2="1"><stop style="stop-color:var(--s2)"/><stop offset=".6" style="stop-color:var(--bg)"/></linearGradient><radialGradient id="g3"><stop style="stop-color:var(--sun)" stop-opacity=".75"/><stop offset="1" style="stop-color:var(--sun)" stop-opacity="0"/></radialGradient><linearGradient id="g4" x2="0" y2="1"><stop style="stop-color:var(--s3)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--s3)" stop-opacity=".6"/></linearGradient></defs>
 <path fill="url(#g1)" d="M0 0h1200v420H0z"/>
@@ -161,9 +172,9 @@ footer p{margin:0;padding:0 16px 22px;text-align:center;background:#03202b;font-
 <header><div><h1>Cambio</h1><p id="sub"></p></div><button id="opt"><svg class="u" aria-hidden="true"><use href="#i-gear"/></svg>Regels</button></header></div><div class="belt"></div>
 <main>
 <nav id="nav" aria-label="Onderdelen"><button id="t0"><svg class="u" aria-hidden="true"><use href="#i-cards"/></svg>Potje</button><button id="t1"><svg class="u" aria-hidden="true"><use href="#i-peak"/></svg>Ranking</button></nav>
-<section id="setup" class="panel"><h2>Wie doen er mee?</h2><p>Vul 2 tot 10 namen in. Je kunt ze later nog aanpassen.</p><div id="names"></div><div class="row"><button id="addn"><svg class="u" aria-hidden="true"><use href="#i-plus"/></svg>Speler erbij</button><button id="start" class="go">Begin met tellen</button></div><p id="serr" class="err" role="alert"></p></section>
+<section id="setup" class="panel"><h2>Wie doen er mee?</h2><p>Vul 2 tot 10 namen in. Een gele ster is een vaste speler: die staat altijd in de ranking.</p><div id="names"></div><div class="row"><button id="addn"><svg class="u" aria-hidden="true"><use href="#i-plus"/></svg>Speler erbij</button><button id="start" class="go">Begin met tellen</button></div><p id="serr" class="err" role="alert"></p></section>
 <section id="game"><div id="end" role="status"></div><div id="cards"></div>
-<div class="panel"><h2>Rondes</h2><p id="rhint"></p><div class="scroll" id="tbl"></div><div class="row" style="margin-top:14px"><button id="edit"><svg class="u" aria-hidden="true"><use href="#i-pen"/></svg>Spelers aanpassen</button><button id="again"><svg class="u" aria-hidden="true"><use href="#i-new"/></svg>Nieuw potje</button></div></div></section>
+<div class="panel"><h2>Rondes</h2><p id="rhint"></p><div class="scroll" id="tbl"></div><div class="row" style="margin-top:14px"><button id="edit"><svg class="u" aria-hidden="true"><use href="#i-pen"/></svg>Spelers aanpassen</button><button id="lvl"><svg class="u" aria-hidden="true"><use href="#i-glass"/></svg>Dronkenschap</button><button id="again"><svg class="u" aria-hidden="true"><use href="#i-new"/></svg>Nieuw potje</button></div></div></section>
 <section id="board" hidden>
 <div class="panel"><h2>Ranking</h2><div class="row flt" id="flt"></div><div id="peak"></div><div id="rank"></div><p id="rnote" role="status"></p></div>
 <div class="panel" id="sp"><h2>Statistieken</h2><p>Geel is de beste van jullie.</p><div class="scroll" id="stats"></div></div>
@@ -173,13 +184,15 @@ footer p{margin:0;padding:0 16px 22px;text-align:center;background:#03202b;font-
 <footer><svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#0a4356" d="M0 120 90 76 170 108 270 52 360 104 450 70 560 116 700 60 800 108 900 72 1010 116 1110 66 1200 106V220H0z"/><path fill="#cfe3e8" opacity=".5" d="M270 52l34 20-16 4-14-8-16 12-14-6zM700 60l32 14-16 6-14-8-14 10-16-6zM1110 66l28 12-14 6-14-8-12 8-14-4z"/><path fill="#06303e" d="M0 160q75-14 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0V220H0z"/><defs><linearGradient id="g5"><stop stop-color="#ffe08a" stop-opacity="0"/><stop offset=".5" stop-color="#ffe08a" stop-opacity=".55"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></linearGradient></defs><path fill="url(#g5)" d="M600 74 900 36V112L600 74 300 36V112z"/><path fill="#021720" d="M470 186q30-34 78-30 40-14 92 0 60-2 92 32z"/><path fill="#d0291c" d="M582 88h36l8 70h-52z"/><path fill="#fffdf8" d="M579.500 110h41l2.600 22h-46.200z"/><path fill="#12262d" d="M576 82h48v6h-48zM586 64h28v18h-28z"/><path fill="#ffe08a" d="M590 67h20v12h-20z"/><path fill="#d0291c" d="M584 64l16-13 16 13z"/><g id="fp"></g><path fill="#03202b" d="M0 188q75-12 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0V220H0z"/></svg><p>Ushuaia, het einde van de wereld</p></footer>
 <div id="dock"><div class="row"><button id="add" class="go"><svg class="u" aria-hidden="true"><use href="#i-plus"/></svg><span id="addt">Ronde invullen</span></button></div></div>
 <dialog id="rd" aria-labelledby="rt"><h2 id="rt"></h2><p class="sm">Typ het totaal, of tik de kaarten aan. Geef ook aan wie Cambio riep.</p><div id="pls"></div><div class="foot row"><p id="rerr" class="err" role="alert"></p><button id="rdel"><svg class="u" aria-hidden="true"><use href="#i-bin"/></svg>Verwijder</button><button id="rno">Annuleer</button><button id="rok" class="go">Opslaan</button></div></dialog>
+<dialog id="dd" aria-labelledby="dt"><h2 id="dt">Hoe dronken is iedereen?</h2><p class="sm">1 is broodnuchter, 10 is helemaal van de wereld. Dit geldt voor het hele potje.</p><div id="dls"></div><div class="foot row"><p id="derr" class="err" role="alert"></p><button id="dno">Annuleer</button><button id="dok" class="go">Verder</button></div></dialog>
+<dialog id="pd" aria-labelledby="pt"><h2 id="pt" class="nm"></h2><div id="pb"></div><div class="foot row"><button id="pno" class="go">Sluiten</button></div></dialog>
 <dialog id="sd" aria-labelledby="st"><h2 id="st">Regels en punten</h2><p class="sm">Aas telt 1, en 2 t/m 10 tellen hun eigen waarde. De rest stel je hier in. Al opgeslagen rondes veranderen niet.</p><div class="set" id="sets"></div><p id="sterr" class="err" role="alert"></p><div class="row"><button id="sno">Annuleer</button><button id="sok" class="go">Opslaan</button></div></dialog>
 <div id="toast" role="status" hidden><span id="tt"></span><button id="undo">Ongedaan maken</button></div>
 <script>{
 const $=i=>document.getElementById(i),K='cambio-score-1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const FL=[['limit','Potje stopt bij (0 = geen grens)'],['pen','Strafpunten als de Cambio-roeper niet de laagste heeft'],['B','Boer'],['V','Vrouw'],['H','Zwarte heer'],['R','Rode heer'],['J','Joker']];
-let S={players:[],rounds:[],names:['','',''],set:{limit:100,pen:0,B:11,V:12,H:13,R:-1,J:0},log:[],draft:null,setup:true},prev=null,timer,back=null,view=location.hash==='#ranking'?1:0;
+let S={players:[],rounds:[],names:['','',''],stars:[true,true,true],dr:{},set:{limit:100,pen:0,B:11,V:12,H:13,R:-1,J:0},log:[],draft:null,setup:true},prev=null,timer,back=null,view=location.hash==='#ranking'?1:0;
 // Afgeronde potjes: G = alle potjes, P = wijzigingen die nog naar de gedeelde opslag moeten (1 = bewaren, 0 = weghalen)
 const KG='cambio-potjes-1';let G={},P={},col=null,busy=false,live='wait',flt='all',all=false;
 const saveG=()=>{try{localStorage.setItem(KG,JSON.stringify({G,P}))}catch{}};
@@ -190,8 +203,18 @@ async function flush(){if(busy||!col)return;busy=true;let id;
   try{if(op)await col.doc(id).set(g);else await col.doc(id).delete();if(G[id]===g&&P[id]===op)delete P[id];live='ok';saveG()}
   catch(e){live='fail';if(['unavailable','resource_exhausted'].includes(e?.code))setTimeout(flush,8000);break}}
  busy=false;if(view)board()}
+// Vaste spelers: staan altijd in de ranking, ook zonder gespeelde potjes
+const KV='cambio-vast-1';let V0={n:[],p:0,ok:0};const key=n=>String(n).trim().toLowerCase(),reg=n=>V0.n.findIndex(x=>key(x)===key(n));
+const saveV=()=>{try{localStorage.setItem(KV,JSON.stringify({n:V0.n,p:V0.p}))}catch{}};let vdoc=null,vbusy=false;
+async function pushV(){if(!vdoc||!V0.ok||!V0.p||vbusy)return;vbusy=true;const t=JSON.stringify(V0.n);try{await vdoc.set({names:JSON.parse(t)});if(JSON.stringify(V0.n)===t)V0.p=0;saveV()}catch(e){if(['unavailable','resource_exhausted'].includes(e?.code))setTimeout(pushV,8000)}vbusy=false;if(V0.p&&JSON.stringify(V0.n)!==t)pushV()}
+const setV=n=>{if(JSON.stringify(n)===JSON.stringify(V0.n))return;V0.n=n;V0.p=1;saveV();pushV()};
+const fresh=()=>S.setup&&!S.players.length&&S.names.every(n=>!n.trim());
+function fillV(){if(!V0.n.length||!fresh())return;S.names=[...V0.n];while(S.names.length<3)S.names.push('');S.stars=S.names.map(()=>true)}
 async function connect(){let db=null;try{db=await window.claude?.use?.('db')}catch{}
  if(!db){live='local';if(view)board();return}
+ vdoc=db.doc('settings/vast');vdoc.onSnapshot(q=>{if(q.metadata.fromCache||q.metadata.hasPendingWrites)return;const N=q.exists&&Array.isArray(q.data().names)?q.data().names.map(String).slice(0,10):[];
+  if(V0.p){if(!V0.ok)V0.n=[...N,...V0.n.filter(n=>!N.some(x=>key(x)===key(n)))]}else V0.n=N;
+  V0.ok=1;saveV();pushV();if(!$('n0')?.parentNode.parentNode.contains(document.activeElement)&&fresh()){fillV();draw()}else if(view)board()},()=>{});
  col=db.collection('games');const tm=setTimeout(()=>{live='slow';if(view)board()},10000);
  col.onSnapshot(q=>{if(q.metadata.fromCache)return;clearTimeout(tm);if(live!=='fail')live='ok';
   const N={};for(const d of q.docs)if(okG(d.data()))N[d.id]=d.data();
@@ -200,7 +223,7 @@ async function connect(){let db=null;try{db=await window.claude?.use?.('db')}cat
 const over=()=>S.set.limit>0&&S.rounds.length>0&&S.players.some(p=>tot(p.id)>=S.set.limit);
 // Een potje telt mee zodra de grens is bereikt, of als je zelf een nieuw potje begint
 function commit(force){if(!S.gid){if(!S.rounds.length)return;S.gid=uid()+uid()}
- if(S.rounds.length&&(force||over()))put(S.gid,{at:G[S.gid]?.at||Date.now(),p:S.players.map(p=>p.name),r:S.rounds.map(r=>({s:S.players.map(p=>p.id in r.s?r.s[p.id]:null),c:r.c?S.players.findIndex(p=>p.id===r.c):-1,p:r.p||0}))});
+ if(S.rounds.length&&(force||over()))put(S.gid,{at:G[S.gid]?.at||Date.now(),p:S.players.map(p=>p.name),d:S.players.map(p=>S.dr?.[p.id]??null),r:S.rounds.map(r=>({s:S.players.map(p=>p.id in r.s?r.s[p.id]:null),c:r.c?S.players.findIndex(p=>p.id===r.c):-1,p:r.p||0}))});
  else if(G[S.gid])put(S.gid,null)}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -219,28 +242,32 @@ const rp=(r,i)=>typeof r.s[i]==='number'?r.s[i]+(r.c===i?+r.p||0:0):null;
 const gt=g=>g.p.map((_,i)=>g.r.reduce((a,r)=>a+(rp(r,i)??0),0));
 function calc(games){const M=new Map();
  for(const g of games){const t=gt(g),lo=Math.min(...t),hi=Math.max(...t);
-  g.p.forEach((name,i)=>{const k=String(name).trim().toLowerCase();if(!M.has(k))M.set(k,{g:0,w:0,l:0,n:0,sum:0,rw:0,c:0,ck:0,lo:null,hi:null,end:null,run:0,best:0,form:[]});
+  g.p.forEach((name,i)=>{const k=String(name).trim().toLowerCase();if(!M.has(k))M.set(k,{g:0,w:0,l:0,n:0,sum:0,rw:0,c:0,ck:0,lo:null,hi:null,end:null,run:0,best:0,form:[],dn:0,ds:0,dw:null,dk:[0,1,2].map(()=>({g:0,w:0,n:0,sum:0})),last:[]});
    const m=M.get(k),won=t[i]===lo;m.name=String(name);m.g++;if(won)m.w++;else if(t[i]===hi)m.l++;
-   m.run=won?m.run+1:0;m.best=Math.max(m.best,m.run);m.form.push(won);m.end=m.end===null?t[i]:Math.min(m.end,t[i]);
-   for(const r of g.r){const x=rp(r,i);if(x===null)continue;m.n++;m.sum+=x;
+   m.run=won?m.run+1:0;m.best=Math.max(m.best,m.run);m.form.push(won);const lv=g.d?.[i],dz=typeof lv==='number'&&lv>=1&&lv<=10?lv:null,zone=dz===null?null:m.dk[dz<4?0:dz<7?1:2];
+   if(zone){m.dn++;m.ds+=dz;zone.g++;if(won){zone.w++;m.dw=Math.max(m.dw??0,dz)}}
+   m.last.unshift({at:g.at,t:t[i],pl:1+t.filter(x=>x<t[i]).length,of:t.length,d:dz});m.end=m.end===null?t[i]:Math.min(m.end,t[i]);
+   for(const r of g.r){const x=rp(r,i);if(x===null)continue;m.n++;m.sum+=x;if(zone){zone.n++;zone.sum+=x}
     if(x===Math.min(...g.p.map((_,j)=>rp(r,j)).filter(v=>v!==null)))m.rw++;
     m.lo=m.lo===null?x:Math.min(m.lo,x);m.hi=m.hi===null?x:Math.max(m.hi,x);
     if(r.c===i){m.c++;if(r.s[i]===Math.min(...r.s.filter(v=>typeof v==='number')))m.ck++}}})}
- const L=[...M.values()].map(m=>({...m,avg:m.n?m.sum/m.n:null}));
- return L.sort((a,b)=>b.w-a.w||a.avg-b.avg||b.g-a.g)}
-const ROWS=[['Potjes gespeeld',m=>m.g,0],['Potjes gewonnen',m=>pct(m.w,m.g),1,'%'],['Keer laatste',m=>m.l,-1],['Gemiddeld per ronde',m=>m.avg,-1],['Rondes gewonnen',m=>pct(m.rw,m.n),1,'%'],['Keer Cambio geroepen',m=>m.c,0],['Cambio gelukt',m=>pct(m.ck,m.c),1,'%'],['Beste ronde',m=>m.lo,-1],['Slechtste ronde',m=>m.hi,-1],['Laagste eindscore',m=>m.end,-1],['Winstreeks nu',m=>m.run,1],['Langste winstreeks',m=>m.best,1]];
+ for(const n of V0.n)if(!M.has(key(n)))M.set(key(n),{name:n,g:0,w:0,l:0,n:0,sum:0,rw:0,c:0,ck:0,lo:null,hi:null,end:null,run:0,best:0,form:[],dn:0,ds:0,dw:null,dk:[0,1,2].map(()=>({g:0,w:0,n:0,sum:0})),last:[]});
+ const L=[...M.values()].map(m=>({...m,avg:m.n?m.sum/m.n:null,dr:m.dn?m.ds/m.dn:null}));
+ return L.sort((a,b)=>b.w-a.w||(a.avg??1e9)-(b.avg??1e9)||b.g-a.g)}
+const ROWS=[['Potjes gespeeld',m=>m.g,0],['Potjes gewonnen',m=>pct(m.w,m.g),1,'%'],['Keer laatste',m=>m.l,-1],['Gemiddeld per ronde',m=>m.avg,-1],['Rondes gewonnen',m=>pct(m.rw,m.n),1,'%'],['Keer Cambio geroepen',m=>m.c,0],['Cambio gelukt',m=>pct(m.ck,m.c),1,'%'],['Beste ronde',m=>m.lo,-1],['Slechtste ronde',m=>m.hi,-1],['Laagste eindscore',m=>m.end,-1],['Winstreeks nu',m=>m.run,1],['Langste winstreeks',m=>m.best,1],['Gemiddeld dronken',m=>m.dr,0,'/10'],['Dronkenste winst',m=>m.dw,1,'/10']];
+const ZN=['Nuchter tot licht (1-3)','Aangeschoten (4-6)','Dronken (7-10)'];
 function board(){
  const A=Object.entries(G).map(([id,g])=>({...g,id})).sort((a,b)=>a.at-b.at),now=new Date();
  const F=flt==='ten'?A.slice(-10):flt==='month'?A.filter(g=>{const d=new Date(g.at);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()}):A,L=calc(F);
  $('flt').innerHTML=[['all','Alles'],['month','Deze maand'],['ten','Laatste 10']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${k===flt}">${t}</button>`).join('');$('flt').hidden=!A.length;
- $('peak').innerHTML=peaks(L);
- $('rank').innerHTML=L.length?L.map(m=>`<div class="rank"><span class="no">${1+L.findIndex(x=>x.w===m.w&&x.avg===m.avg)}</span><div><div class="nm">${pic(m.name)}${esc(m.name)}</div><div class="form" role="img" aria-label="Laatste potjes: ${m.form.slice(-8).map(w=>w?'gewonnen':'niet gewonnen').join(', ')}">${m.form.slice(-8).map(w=>`<i class="${w?'y':''}"></i>`).join('')}</div></div><div class="w">${m.w}<small>${m.w===1?'potje':'potjes'} gewonnen</small></div></div>`).join('')
+ $('peak').innerHTML=F.length?peaks(L.filter(m=>m.g)):'';
+ $('rank').innerHTML=L.length?L.map(m=>`<div class="rank"><span class="no">${1+L.findIndex(x=>x.w===m.w&&x.avg===m.avg)}</span><div><button class="nm who" data-who="${esc(key(m.name))}" aria-label="Statistieken van ${esc(m.name)}">${pic(m.name)}<span>${esc(m.name)}</span><svg class="u" aria-hidden="true"><use href="#i-next"/></svg></button><div class="form" role="img" aria-label="Laatste potjes: ${m.form.slice(-8).map(w=>w?'gewonnen':'niet gewonnen').join(', ')}">${m.form.slice(-8).map(w=>`<i class="${w?'y':''}"></i>`).join('')}</div></div><div class="w">${m.w}<small>${m.w===1?'potje':'potjes'} gewonnen</small></div></div>`).join('')
   :`<p>${A.length?'Deze maand is er nog geen potje afgerond.':live==='wait'?'Ranking laden…':'Nog geen afgeronde potjes. Een potje telt mee zodra iemand de puntengrens haalt, of als je op Nieuw potje tikt.'}</p>`;
- $('rnote').textContent=(L.length?'De meeste gewonnen potjes staat bovenaan. Bij gelijk telt het laagste gemiddelde per ronde. De kaartjes zijn de laatste potjes, geel is gewonnen. ':'')+({local:'De ranking wordt alleen in deze browser bewaard.',slow:'De opslag reageert niet. Dit kan verouderd zijn.',fail:Object.keys(P).length?'Niet alles is opgeslagen. Je laatste wijzigingen staan alleen in deze browser.':'De opslag is niet bereikbaar. Dit kan verouderd zijn.'}[live]||'');
- $('sp').hidden=!L.length;
- $('stats').innerHTML=L.length?`<table><thead><tr><th scope="col"></th>${L.map(m=>`<th scope="col">${esc(m.name)}</th>`).join('')}</tr></thead><tbody>${ROWS.map(([t,f,dir,u=''])=>{const v=L.map(f),o=v.filter(x=>x!=null),b=dir>0?Math.max(...o):Math.min(...o),mark=dir&&o.some(x=>x!==b);return `<tr><td>${t}</td>${v.map(x=>`<td><span class="${mark&&x===b?'cb':''}">${n1(x)}${x==null?'':u}</span></td>`).join('')}</tr>`}).join('')}</tbody></table>`:'';
+ $('rnote').textContent=(L.length?'De meeste gewonnen potjes staat bovenaan. Bij gelijk telt het laagste gemiddelde per ronde. De kaartjes zijn de laatste potjes, geel is gewonnen. Tik op een speler voor alle statistieken. ':'')+({local:'De ranking wordt alleen in deze browser bewaard.',slow:'De opslag reageert niet. Dit kan verouderd zijn.',fail:Object.keys(P).length?'Niet alles is opgeslagen. Je laatste wijzigingen staan alleen in deze browser.':'De opslag is niet bereikbaar. Dit kan verouderd zijn.'}[live]||'');
+ $('sp').hidden=!F.length;
+ $('stats').innerHTML=L.length?`<table><thead><tr><th scope="col"></th>${L.map(m=>`<th scope="col">${esc(m.name)}</th>`).join('')}</tr></thead><tbody>${ROWS.map(([t,f,dir,u=''])=>{const v=L.map(m=>m.g?f(m):null),o=v.filter(x=>x!=null),b=dir>0?Math.max(...o):Math.min(...o),mark=dir&&o.some(x=>x!==b);return `<tr><td>${t}</td>${v.map(x=>`<td><span class="${mark&&x===b?'cb':''}">${n1(x)}${x==null?'':u}</span></td>`).join('')}</tr>`}).join('')}</tbody></table>`:'';
  const H=[...A].reverse();$('old').hidden=!A.length&&!S.log.length;$('more').hidden=all||H.length<=10;
- $('log').innerHTML=(all?H:H.slice(0,10)).map(g=>{const t=gt(g),d=new Date(g.at).toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});return `<li><div><b>${g.p.map((n,i)=>[n,t[i]]).sort((a,b)=>a[1]-b[1]).map(([n,x])=>esc(n)+': '+x).join(', ')}</b><br><span class="sm">${d}, ${g.r.length} ${g.r.length===1?'ronde':'rondes'}</span></div><button class="sq" data-del="${esc(g.id)}" aria-label="Potje van ${d} verwijderen">✕</button></li>`}).join('')
+ $('log').innerHTML=(all?H:H.slice(0,10)).map(g=>{const t=gt(g),d=new Date(g.at).toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});return `<li><div><b>${g.p.map((n,i)=>[n,t[i]]).sort((a,b)=>a[1]-b[1]).map(([n,x])=>esc(n)+': '+x).join(', ')}</b><br><span class="sm">${d}, ${g.r.length} ${g.r.length===1?'ronde':'rondes'}${Array.isArray(g.d)&&g.d.some(x=>x!=null)?'<br>Dronken: '+g.p.map((n,i)=>esc(n)+' '+(+g.d[i]||'–')).join(', '):''}</span></div><button class="sq" data-del="${esc(g.id)}" aria-label="Potje van ${d} verwijderen">✕</button></li>`}).join('')
   +S.log.map(g=>`<li><div><b>${esc(g.w)}</b> won met ${+g.m}<br><span class="sm">${esc(g.d)}, telt niet mee in de ranking (van vóór de statistieken)</span></div></li>`).join('')}
 const enter=()=>{for(const e of [$('board'),$('setup'),$('game')])if(!e.hidden){e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}};
 const go=v=>{if(v===view)return;view=v;try{history.replaceState(null,'',v?'#ranking':'#potje')}catch{}draw();enter();const y=$('nav').offsetTop-20;if(scrollY>y)scrollTo(0,y)};
@@ -257,7 +284,8 @@ const IC=[
 ['bergen','<path fill="#a8483f" d="M2 42 10 26 13 12 17 9l3 15 3-19 4-3 4 20 3-9 3 2 3 13 6 14z"/><path fill="#ff9d6b" d="M17 9l3 15-2 6zM27 2l4 20-3 7zM37 15l3 13 6 14H36z"/><path fill="#fff" d="M8 30l6-4 5 4 5-5 5 4 6-3 6 4-6 2-5-1-6 3-5-3-6 2z"/>'],
 ['wijn','<path fill="#dfeaec" d="M13 4h22c2 13-1 21-9 22v13h7v4H15v-4h7V26C14 25 11 17 13 4z"/><path fill="#8d1b3d" d="M13.500 12h21c0 7-3 11-10.500 11S13.500 19 13.500 12z"/>']];
 const icon=i=>`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true">${IC[i%IC.length][1]}</svg>`;
-const pic=n=>{const i=S.players.findIndex(p=>p.name.toLowerCase()===String(n).trim().toLowerCase());return i<0?'':icon(i)};
+const idx=n=>{const v=reg(n);if(v>=0)return v;const i=S.players.filter(p=>reg(p.name)<0).findIndex(p=>key(p.name)===key(n));return i<0?-1:V0.n.length+i};
+const pic=n=>{const i=idx(n);return i<0?'':icon(i)};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const use=k=>`<svg class="u" aria-hidden="true"><use href="#i-${k}"/></svg>`;
 // Kaarten schuiven naar hun nieuwe plek en de score telt op
@@ -276,8 +304,19 @@ $('stars').innerHTML=Array.from({length:70},(_,i)=>`<circle cx="${i*397%1200}" c
 $('fp').innerHTML=[[492,132,.8],[528,124,.9],[676,126,.85]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})">${IC[0][1]}</g>`).join('');
 // De eerste drie op de toppen van de Torres del Paine
 function peaks(L){if(L.length<2)return '';const X=[[210,58],[92,104],[328,128]];
- return `<svg viewBox="0 0 420 236" aria-hidden="true"><path fill="light-dark(#dcebee,#1d434f)" d="M0 236V196L50 168 130 190 210 150 300 186 370 160 420 190V236z"/>${L.slice(0,3).map((m,i)=>{const[x,y]=X[i];return `<path fill="#a8483f" d="M${x-58} 236L${x-30} ${y+62}L${x-20} ${y+4}L${x+16} ${y}L${x+30} ${y+58}L${x+58} 236z"/><path fill="#ff9d6b" d="M${x+16} ${y}L${x+30} ${y+58}L${x+58} 236H${x+14}L${x+4} ${y+66}z"/><path fill="#fffdf8" d="M${x-20} ${y+4}L${x+16} ${y}L${x+22} ${y+22}L${x+11} ${y+14}L${x+2} ${y+28}L${x-9} ${y+16}L${x-23} ${y+26}z"/><text x="${x}" y="${y+66}" text-anchor="middle" fill="#fff" font-family="Figtree,sans-serif" font-size="30" font-weight="700">${i+1}</text>${i?'':`<path stroke="light-dark(#12262d,#eef7f8)" stroke-width="3" stroke-linecap="round" d="M${x+34} ${y+2}V${y-50}"/><path class="flag" style="transform-origin:${x+35}px ${y-40}px" fill="#ffc83d" d="M${x+35} ${y-50}h34l-9 10 9 10h-34z"/>`}<g transform="translate(${x-26} ${y-48}) scale(1.040)">${(k=>k<0?`<text x="24" y="38" text-anchor="middle" font-family="Alegreya,serif" font-size="38" font-weight="800" fill="light-dark(#12262d,#eef7f8)">${esc([...m.name][0]||'')}</text>`:`<circle cx="24" cy="24" r="25" fill="${i?'#e6f0f1':'#ffe7a6'}"/><g transform="translate(5 5) scale(.8)">${IC[k%IC.length][1]}</g>`)(S.players.findIndex(p=>p.name.toLowerCase()===m.name.trim().toLowerCase()))}</g>`}).join('')}</svg>`}
-function names(){$('names').innerHTML=S.names.map((n,i)=>`<div class="row n"><span class="nm">${icon(i)}</span><input id="n${i}" data-i="${i}" maxlength="20" autocomplete="off" aria-label="Naam speler ${i+1}" placeholder="Speler ${i+1}" value="${esc(n)}"><button class="sq" data-x="${i}" aria-label="Speler ${i+1} weghalen" ${S.names.length<3?'disabled hidden':''}>✕</button></div>`).join('');$('addn').hidden=S.names.length>=10}
+ return `<svg viewBox="0 0 420 236" aria-hidden="true"><path fill="light-dark(#dcebee,#1d434f)" d="M0 236V196L50 168 130 190 210 150 300 186 370 160 420 190V236z"/>${L.slice(0,3).map((m,i)=>{const[x,y]=X[i];return `<path fill="#a8483f" d="M${x-58} 236L${x-30} ${y+62}L${x-20} ${y+4}L${x+16} ${y}L${x+30} ${y+58}L${x+58} 236z"/><path fill="#ff9d6b" d="M${x+16} ${y}L${x+30} ${y+58}L${x+58} 236H${x+14}L${x+4} ${y+66}z"/><path fill="#fffdf8" d="M${x-20} ${y+4}L${x+16} ${y}L${x+22} ${y+22}L${x+11} ${y+14}L${x+2} ${y+28}L${x-9} ${y+16}L${x-23} ${y+26}z"/><text x="${x}" y="${y+66}" text-anchor="middle" fill="#fff" font-family="Figtree,sans-serif" font-size="30" font-weight="700">${i+1}</text>${i?'':`<path stroke="light-dark(#12262d,#eef7f8)" stroke-width="3" stroke-linecap="round" d="M${x+34} ${y+2}V${y-50}"/><path class="flag" style="transform-origin:${x+35}px ${y-40}px" fill="#ffc83d" d="M${x+35} ${y-50}h34l-9 10 9 10h-34z"/>`}<g transform="translate(${x-26} ${y-48}) scale(1.040)">${(k=>k<0?`<text x="24" y="38" text-anchor="middle" font-family="Alegreya,serif" font-size="38" font-weight="800" fill="light-dark(#12262d,#eef7f8)">${esc([...m.name][0]||'')}</text>`:`<circle cx="24" cy="24" r="25" fill="${i?'#e6f0f1':'#ffe7a6'}"/><g transform="translate(5 5) scale(.8)">${IC[k%IC.length][1]}</g>`)(idx(m.name))}</g>`}).join('')}</svg>`}
+function sheet(k){const L=calc(Object.values(G).sort((a,b)=>a.at-b.at)),m=L.find(x=>key(x.name)===k);if(!m)return;
+ $('pt').innerHTML=pic(m.name)+`<span>${esc(m.name)}</span>`;
+ $('pb').innerHTML=!m.g?'<p class="sm">Nog geen afgeronde potjes. Na het eerste potje staan hier alle statistieken.</p>':`<div class="big">${[[m.w,m.w===1?'potje gewonnen':'potjes gewonnen'],[n1(m.avg),'gemiddeld per ronde'],[m.dn?n1(m.dr)+'/10':'–','gemiddeld dronken']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')}</div>
+ <h3>Winst per dronkenschap</h3>${m.dk.map((z,i)=>`<div class="zn"><span>${ZN[i]}</span><span class="sm">${z.g?`${z.w} van ${z.g} gewonnen, gem. ${n1(z.n?z.sum/z.n:null)}`:'nog niet gespeeld'}</span><div class="bar"><i style="width:${z.g?pct(z.w,z.g):0}%;--w:${1e4/Math.max(1,pct(z.w,z.g)||1)}%"></i></div></div>`).join('')}
+ <h3>Alle cijfers</h3><dl>${ROWS.filter(x=>!['Gemiddeld per ronde','Gemiddeld dronken'].includes(x[0])).map(([t,f,,u=''])=>{const x=f(m);return `<div><dt>${t}</dt><dd>${n1(x)}${x==null?'':u}</dd></div>`}).join('')}</dl>
+ <h3>Laatste potjes</h3><dl>${m.last.slice(0,10).map(g=>`<div><dt>${new Date(g.at).toLocaleDateString('nl-NL',{day:'numeric',month:'long'})}<br><span class="sm">${g.d===null?'Dronkenschap onbekend':'Dronken '+g.d+'/10'}</span></dt><dd>${g.pl}e van ${g.of}<br><span class="sm">${g.t} ${g.t===1?'punt':'punten'}</span></dd></div>`).join('')}</dl>`;
+ $('pd').showModal();$('pd').scrollTop=0}
+const LV=['Broodnuchter','Eén biertje op','Gezellig','Lekker bezig','Aangeschoten','Behoorlijk aangeschoten','Dronken','Goed dronken','Ladderzat','Weet morgen niets meer'];
+let DR={},then=null;const needD=()=>S.players.some(p=>!S.dr?.[p.id]);
+function askD(f){DR={...S.dr};then=f||null;$('derr').textContent='';$('dok').textContent=f?'Verder':'Opslaan';drawD();$('dd').showModal();$('dd').scrollTop=0}
+function drawD(){$('dls').innerHTML=S.players.map(p=>`<div class="pl" role="group" aria-label="Dronkenschap van ${esc(p.name)}" data-p="${p.id}"><div class="nm">${pic(p.name)}<span>${esc(p.name)}</span><span class="sm lv">${DR[p.id]?LV[DR[p.id]-1]:'Kies 1 tot 10'}</span></div><div class="ten">${LV.map((l,i)=>`<button data-l="${i+1}" aria-pressed="${DR[p.id]===i+1}" class="${i<DR[p.id]?'on':''}" aria-label="${i+1}, ${l}">${i+1}</button>`).join('')}</div></div>`).join('')}
+function names(){$('names').innerHTML=S.names.map((n,i)=>`<div class="row n"><span class="nm">${icon(i)}</span><input id="n${i}" data-i="${i}" maxlength="20" autocomplete="off" aria-label="Naam speler ${i+1}" placeholder="Speler ${i+1}" value="${esc(n)}"><button class="sq star" data-s="${i}" aria-pressed="${!!S.stars?.[i]}" aria-label="Vaste speler">${use('star')}</button><button class="sq" data-x="${i}" aria-label="Speler ${i+1} weghalen" ${S.names.length<3?'disabled hidden':''}>✕</button></div>`).join('');$('addn').hidden=S.names.length>=10}
 function draw(){
  save();const su=S.setup,R=S.rounds,L=S.set.limit;
  $('nav').className=view?'v1':'';$('t0').setAttribute('aria-current',view?'false':'page');$('t1').setAttribute('aria-current',view?'page':'false');
@@ -286,22 +325,23 @@ function draw(){
  $('sub').textContent=su?'':(R.length?R.length+(R.length===1?' ronde':' rondes')+' gespeeld':'Nog geen rondes gespeeld')+(L?', tot '+L+' punten':'');
  if(su){names();return}
  const b=best(),T=S.players.map((p,i)=>({...p,i,t:tot(p.id)})).sort((x,y)=>x.t-y.t||x.i-y.i),done=L>0&&R.length&&T.at(-1).t>=L;
- $('end').hidden=!done;$('end').innerHTML=done?`${icon(S.players.findIndex(p=>p.name===b.w[0]))}<div><h2>¡Vamos! ${esc(listNames(b.w))} ${b.w.length>1?'winnen':'wint'} met ${b.m} ${b.m===1?'punt':'punten'}</h2><p>De grens van ${L} is bereikt en het potje telt mee in de ranking. Begin een nieuw potje of speel gewoon door.</p></div>`:'';
+ $('end').hidden=!done;$('end').innerHTML=done?`${pic(b.w[0])}<div><h2>¡Vamos! ${esc(listNames(b.w))} ${b.w.length>1?'winnen':'wint'} met ${b.m} ${b.m===1?'punt':'punten'}</h2><p>De grens van ${L} is bereikt en het potje telt mee in de ranking. Begin een nieuw potje of speel gewoon door.</p></div>`:'';
  const last=R.at(-1);
  const old=snap();$('cards').dataset.n=T.length;$('cards').innerHTML=T.map(p=>{const rk=1+T.filter(q=>q.t<p.t).length,l=last&&p.id in last.s?pts(last,p.id):null;
-  return `<article data-id="${p.id}" class="pc ${R.length&&rk===1?'top':''}"><div class="rk"><span>${R.length?rk+'e':''}</span>${icon(p.i)}</div><div class="pt">${p.t}</div><div class="nm">${esc(p.name)}</div><div class="sm">${l===null?'Geen punten':'Laatste '+(l>0?'+':'')+l}</div>${L?`<div class="bar"><i style="width:${Math.max(0,Math.min(100,p.t/L*100))}%;--w:${1e4/Math.max(1,Math.min(100,p.t/L*100))}%"></i></div>`:''}</article>`}).join('');move(old);
+  return `<article data-id="${p.id}" class="pc ${R.length&&rk===1?'top':''}"><div class="rk"><span>${R.length?rk+'e':''}</span>${pic(p.name)}</div><div class="pt">${p.t}</div><button class="nm who" data-who="${esc(key(p.name))}" aria-label="Statistieken van ${esc(p.name)}">${esc(p.name)}</button><div class="sm">${l===null?'Geen punten':'Laatste '+(l>0?'+':'')+l}</div>${S.dr?.[p.id]?`<div class="sm">Dronken ${S.dr[p.id]}/10</div>`:''}${L?`<div class="bar"><i style="width:${Math.max(0,Math.min(100,p.t/L*100))}%;--w:${1e4/Math.max(1,Math.min(100,p.t/L*100))}%"></i></div>`:''}</article>`}).join('');move(old);
  $('rhint').textContent=R.length?'Tik op een rondenummer om die ronde te verbeteren. Geel is wie Cambio riep.':'Speel een ronde en vul daarna de punten in.';
  $('tbl').innerHTML=R.length?`<table><thead><tr><th scope="col">Ronde</th>${S.players.map(p=>`<th scope="col">${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${R.map((r,i)=>`<tr><td><button data-r="${i}" aria-label="Ronde ${i+1} aanpassen">${i+1}</button></td>${S.players.map(p=>`<td>${p.id in r.s?`<span class="${r.c===p.id?'cb':''}">${pts(r,p.id)}</span>`:'–'}</td>`).join('')}</tr>`).reverse().join('')}</tbody></table>`:'';
  $('again').hidden=!R.length;$('addt').textContent=`Ronde ${R.length+1} invullen`;
 }
 function openRound(i){
+ if(i===S.rounds.length&&needD()){prev=null;$('toast').hidden=true;askD(()=>openRound(i));return}
  prev=null;$('toast').hidden=true;
  if(!S.draft||S.draft.i!==i){const r=S.rounds[i];S.draft={i,c:r?r.c:null,v:r?Object.fromEntries(Object.entries(r.s).map(([k,v])=>[k,String(v)])):{},h:{},o:null}}
  $('rerr').textContent='';drawRound();if(!$('rd').open)$('rd').showModal()}
 function drawRound(isNew){
  const D=S.draft,V=vals();save();$("rerr").textContent="";$('rt').textContent='Ronde '+(D.i+1);$('rdel').hidden=!S.rounds[D.i];
  $('pls').innerHTML=S.players.map(p=>{const h=D.h[p.id]||[],o=D.o===p.id;
- return `<div class="pl ${o?'on':''}" data-p="${p.id}"><div class="nm">${icon(S.players.indexOf(p))}<span>${esc(p.name)}</span><button class="call" data-a="call" aria-pressed="${D.c===p.id}">${use('horn')}Cambio</button></div><div class="row"><input id="v-${p.id}" inputmode="numeric" autocomplete="off" maxlength="5" aria-label="Punten van ${esc(p.name)}" placeholder="Punten" value="${esc(D.v[p.id]??'')}"><button class="sq" data-a="neg" aria-label="Plus of min">±</button><button data-a="open" aria-expanded="${o}">Kaarten</button></div>${o?`<div class="chips">${ORD.map(k=>`<button data-k="${k}" class="${k==='R'?'r':k==='J'?'long':''}" aria-label="${CT[k]||k}, ${V[k]} punten">${CN[k]||k}</button>`).join('')}</div><div class="hand row"><span>${h.length?h.map((k,i)=>`<b class="mc ${k==='R'?'r':''} ${isNew&&i===h.length-1?'new':''}">${CN[k]||k}</b>`).join('')+'<b>= '+h.reduce((a,k)=>a+V[k],0)+'</b>':'Tik de kaarten aan die '+esc(p.name)+' nog heeft.'}</span>${h.length?'<button class="sq" data-a="back" aria-label="Laatste kaart weghalen">'+use('back')+'</button>':''}</div>`:''}</div>`}).join('')}
+ return `<div class="pl ${o?'on':''}" data-p="${p.id}"><div class="nm">${pic(p.name)}<span>${esc(p.name)}</span><button class="call" data-a="call" aria-pressed="${D.c===p.id}">${use('horn')}Cambio</button></div><div class="row"><input id="v-${p.id}" inputmode="numeric" autocomplete="off" maxlength="5" aria-label="Punten van ${esc(p.name)}" placeholder="Punten" value="${esc(D.v[p.id]??'')}"><button class="sq" data-a="neg" aria-label="Plus of min">±</button><button data-a="open" aria-expanded="${o}">Kaarten</button></div>${o?`<div class="chips">${ORD.map(k=>`<button data-k="${k}" class="${k==='R'?'r':k==='J'?'long':''}" aria-label="${CT[k]||k}, ${V[k]} punten">${CN[k]||k}</button>`).join('')}</div><div class="hand row"><span>${h.length?h.map((k,i)=>`<b class="mc ${k==='R'?'r':''} ${isNew&&i===h.length-1?'new':''}">${CN[k]||k}</b>`).join('')+'<b>= '+h.reduce((a,k)=>a+V[k],0)+'</b>':'Tik de kaarten aan die '+esc(p.name)+' nog heeft.'}</span>${h.length?'<button class="sq" data-a="back" aria-label="Laatste kaart weghalen">'+use('back')+'</button>':''}</div>`:''}</div>`}).join('')}
 $('pls').oninput=e=>{const id=e.target.closest('.pl').dataset.p;S.draft.v[id]=e.target.value;delete S.draft.h[id];save()};
 $('pls').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.pl').dataset.p,D=S.draft,a=b.dataset.a,k=b.dataset.k;
  const sum=()=>D.v[id]=String(D.h[id].reduce((x,c)=>x+vals()[c],0));
@@ -324,22 +364,30 @@ $('add').onclick=()=>openRound(S.rounds.length);
 $('tbl').onclick=e=>{const b=e.target.closest('[data-r]');if(b)openRound(+b.dataset.r)};
 $('names').oninput=e=>{S.names[e.target.dataset.i]=e.target.value;save()};
 $('names').onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.i){const n=$('n'+(+e.target.dataset.i+1));n?n.focus():$('start').click()}};
-$('names').onclick=e=>{const b=e.target.closest('[data-x]');if(b){S.names.splice(b.dataset.x,1);S.ids?.splice(b.dataset.x,1);save();names()}};
-$('addn').onclick=()=>{S.names.push('');S.ids?.push(null);save();names();$('n'+(S.names.length-1)).focus()};
+$('names').onclick=e=>{const b=e.target.closest('[data-x]');if(b){S.names.splice(b.dataset.x,1);S.ids?.splice(b.dataset.x,1);S.stars.splice(b.dataset.x,1);save();names();return}
+ const c=e.target.closest('[data-s]');if(c){const i=c.dataset.s;S.stars[i]=!S.stars[i];save();c.setAttribute('aria-pressed',S.stars[i])}};
+$('addn').onclick=()=>{S.names.push('');S.ids?.push(null);S.stars.push(false);save();names();$('n'+(S.names.length-1)).focus()};
 $('start').onclick=()=>{const N=S.names.map((n,i)=>n.trim()||'Speler '+(i+1));
  if(new Set(N.map(n=>n.toLowerCase())).size<N.length){$('serr').textContent='Twee spelers hebben dezelfde naam. Maak ze verschillend.';return}
  $('serr').textContent='';const ids=S.ids||[],Q=N.map((name,i)=>({id:ids[i]||uid(),name})),gone=S.players.filter(p=>!Q.some(q=>q.id===p.id));
  if(gone.length&&S.rounds.length)keep(listNames(gone.map(p=>p.name))+' weggehaald');
  for(const r of S.rounds)for(const g of gone){delete r.s[g.id];if(r.c===g.id){r.c=null;r.p=0}}
+ setV([...V0.n.filter(n=>!S.names.some(x=>key(x)===key(n))),...S.names.map(n=>n.trim()).filter((n,i)=>n&&S.stars?.[i])].sort((a,b)=>(reg(a)<0?99:reg(a))-(reg(b)<0?99:reg(b))).slice(0,10));
  S.players=Q;S.setup=false;S.ids=null;if(G[S.gid])commit(true);draw();scrollTo(0,0)};
-$('edit').onclick=()=>{prev=null;$('toast').hidden=true;S.names=S.players.map(p=>p.name);S.ids=S.players.map(p=>p.id);S.setup=true;draw();scrollTo(0,0)};
-$('again').onclick=()=>{keep('Potje bewaard in de ranking');commit(true);S.rounds=[];S.gid=null;draw();scrollTo(0,0)};
+$('edit').onclick=()=>{prev=null;$('toast').hidden=true;S.names=S.players.map(p=>p.name);S.ids=S.players.map(p=>p.id);S.stars=S.names.map(n=>reg(n)>=0);S.setup=true;draw();scrollTo(0,0)};
+$('again').onclick=()=>{keep('Potje bewaard in de ranking');commit(true);S.rounds=[];S.gid=null;S.dr={};draw();scrollTo(0,0)};
+$('dls').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const id=b.closest('.pl').dataset.p;DR[id]=+b.dataset.l;$('derr').textContent='';drawD();$('dls').querySelector(`[data-p="${id}"] [data-l="${b.dataset.l}"]`).focus({preventScroll:true})};
+$('dok').onclick=()=>{const m=S.players.filter(p=>!DR[p.id]).map(p=>p.name);if(m.length){$('derr').textContent='Kies nog een cijfer voor '+listNames(m)+'.';return}
+ S.dr={...DR};if(G[S.gid])commit(true);const f=then;then=null;$('dd').close();draw();if(f)f()};
+$('dno').onclick=()=>$('dd').close();$('lvl').onclick=()=>askD();$('pno').onclick=()=>$('pd').close();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(b)sheet(b.dataset.who)});
 $('undo').onclick=()=>{if(back)back();else if(prev){S=JSON.parse(prev);S.draft=null;if(S.players.length)S.setup=false;commit()}prev=back=null;$('toast').hidden=true;draw()};
 $('opt').onclick=()=>{prev=null;$('toast').hidden=true;$('sterr').textContent='';$('sets').innerHTML=FL.map(([k,l])=>`<label for="s-${k}">${k.length===1?`<b class="mc ${k==='R'?'r':''}">${k==='J'?'★':CN[k]||k}</b>`:''}${l}</label><input id="s-${k}" autocomplete="off" maxlength="5" value="${+S.set[k]}">`).join('');$('sd').showModal()};
 $('sno').onclick=()=>$('sd').close();
 $('sok').onclick=()=>{const o={};for(const[k,l]of FL){const n=num($('s-'+k).value);if(n===null||(n<0&&(k==='limit'||k==='pen'))){$('sterr').textContent='Controleer het getal bij: '+l+'.';return}o[k]=n}S.set=o;if(over())commit();$('sd').close();draw()};
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const boot=d=>{const x=d?.S||(d?.players?d:null)||read(K),y=d?.G?d:read(KG);if(x?.players)S={...S,...x};if(y?.G){G=y.G;P=y.P||{}}
+ const v=d?.V0||read(KV);if(Array.isArray(v?.n))V0={n:v.n,p:v.p||0,ok:0};if(!Array.isArray(S.stars)||S.stars.length!==S.names.length)S.stars=S.names.map(n=>!n||reg(n)>=0);S.dr??={};fillV();
  if(over()&&!S.gid)commit();draw();if(S.draft&&!S.setup&&!view)openRound(S.draft.i);connect()};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,G,P}));hot?.ready?hot.ready(boot):boot(hot?.data);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,G,P,V0}));hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script></body></html>
