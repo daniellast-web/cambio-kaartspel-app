@@ -2,16 +2,26 @@
 <html lang="nl"><head><meta charset="utf-8">
 <title>Cambio puntenteller</title>
 <meta name="claude:search" content="Puntenteller voor het kaartspel Cambio (ook Cabo of Golf), gespeeld met echte kaarten. Vul spelers in, noteer per ronde de punten of tik de kaarten aan, en zie wie de laagste score heeft. Per potje geef je voor elke speler op een schaal van 1 tot 10 aan hoe dronken die is. Een ranking met statistieken per speler houdt over alle potjes bij wie het vaakst wint. In de sfeer van een reis door Chili en Argentinië: een berglandschap dat met de tijd van de dag meekleurt, met de spelers als witte speelkaarten. Scorebord, scoreblok, score keeper.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Alegreya:wght@800&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cambio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a4356">
 <style>
+@font-face{font-family:Alegreya;font-weight:800;font-display:swap;src:url(fonts/alegreya.woff2) format('woff2'),url(https://fonts.gstatic.com/s/alegreya/v41/4UacrEBBsBhlBjvfkQjt71kZfyBzPgNGdhI4-6qjkySFrt19.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fonts/figtree.woff2) format('woff2'),url(https://fonts.gstatic.com/s/figtree/v9/_Xms-HUzqDCFdgfMm4S9DaRvzig.woff2) format('woff2')}
 :root{color-scheme:light dark;--bg:light-dark(#0f5a70,#08262f);--deep:light-dark(#0a4356,#051a21);--card:light-dark(#fffdf8,#12333d);--ink:light-dark(#12262d,#eef7f8);--mute:light-dark(#52676e,#a5bfc6);--red:light-dark(#d0291c,#ff8a73);--line:light-dark(#dbe5e5,#2b4f5a);--soft:light-dark(#e6f0f1,#1d434f);--edge:light-dark(#bfd2d5,#0b2b35);--gold:#ffc83d;--goldedge:#d18f0a;--out:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.5,.5,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html{height:100%}
 body{margin:0;min-height:100%;display:flex;flex-direction:column;color:#fff;font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' fill='none' stroke='%23fff' stroke-opacity='.055' stroke-width='1.500'%3E%3Cpath d='M0 60q80-50 160 0t160 0M0 88q80-40 160 6t160-6M0 118q80-26 160 10t160-10M0 220q80 50 160 0t160 0M0 248q80 40 160-6t160 6M0 278q80 26 160-10t160 10M0 160q80 10 160 0t160 0'/%3E%3C/svg%3E")}
-main{width:100%;max-width:1000px;margin:0 auto;padding:20px 16px 36px}
+main{width:100%;max-width:1000px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 36px max(16px,env(safe-area-inset-left,0px))}
+body::before{content:"";position:fixed;z-index:3;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0a3444cc}
 h1,h2{font-family:Alegreya,Georgia,serif;font-weight:800;font-variant-numeric:lining-nums;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(42px,9vw,60px);letter-spacing:-.01em;text-shadow:0 2px 12px #04182566}h2{font-size:27px}
 .u{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -30,7 +40,7 @@ h1{font-size:clamp(42px,9vw,60px);letter-spacing:-.01em;text-shadow:0 2px 12px #
 @keyframes fly{0%{transform:translate(-70px,14px) rotate(-5deg)}50%{transform:translate(10px,-20px) rotate(3deg)}100%{transform:translate(90px,4px) rotate(-3deg)}}
 @keyframes drift{from{transform:translateX(-50px)}to{transform:translateX(70px)}}
 @keyframes glim{from{opacity:.45}to{opacity:1}}
-header{position:relative;max-width:1000px;margin:auto;padding:22px 16px clamp(218px,28vw,290px);color:#fff;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+header{position:relative;max-width:1000px;margin:auto;padding:calc(22px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) clamp(218px,28vw,290px) max(16px,env(safe-area-inset-left,0px));color:#fff;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
 header p{margin:3px 0 0;text-shadow:0 1px 6px #041825b0}header button{flex:none}
 .belt{height:18px;background:#d0291c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18'%3E%3Cpath d='M0 0h36v2H0zM0 16h36v2H0z' fill='%23ffc83d'/%3E%3Cpath d='M18 3l3 3h3l0 3-3 3-3 3-3-3-3-3V6h3z' fill='%23fff'/%3E%3Cpath d='M18 6.500l2.500 2.500-2.500 2.500-2.500-2.500z' fill='%230a4356'/%3E%3Cpath d='M0 5l4 4-4 4zM36 5l-4 4 4 4z' fill='%23ffc83d'/%3E%3C/svg%3E") center/36px 18px}
 
@@ -139,7 +149,7 @@ dl{margin:0}dl div{display:flex;justify-content:space-between;gap:12px;padding:9
 
 /* Slot: de vuurtoren bij Ushuaia */
 footer{margin-top:auto;position:relative;color:#fff}footer svg{display:block;width:100%;height:clamp(150px,24vw,220px)}
-footer p{margin:0;padding:0 16px 22px;text-align:center;background:#03202b;font-size:14px;color:#c4dbe0}
+footer p{margin:0;padding:0 16px calc(22px + env(safe-area-inset-bottom,0px));text-align:center;background:#03202b;font-size:14px;color:#c4dbe0}
 .fl{position:fixed;z-index:5;top:-20px;width:10px;height:16px;border-radius:2px;pointer-events:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -390,4 +400,6 @@ const boot=d=>{const x=d?.S||(d?.players?d:null)||read(K),y=d?.G?d:read(KG);if(x
  const v=d?.V0||read(KV);if(Array.isArray(v?.n))V0={n:v.n,p:v.p||0,ok:0};if(!Array.isArray(S.stars)||S.stars.length!==S.names.length)S.stars=S.names.map(n=>!n||reg(n)>=0);S.dr??={};fillV();
  if(over()&&!S.gid)commit();draw();if(S.draft&&!S.setup&&!view)openRound(S.draft.i);connect()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,G,P,V0}));hot?.ready?hot.ready(boot):boot(hot?.data);
+// Alleen als losse website: werkt zonder internet en vraagt de telefoon de scores niet op te ruimen
+if(!window.claude&&'serviceWorker' in navigator&&isSecureContext){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{})}
 }</script></body></html>
