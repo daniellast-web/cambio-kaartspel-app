@@ -1,20 +1,22 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8">
 <title>Cambio puntenteller</title>
-<meta name="claude:search" content="Puntenteller voor het kaartspel Cambio (ook Cabo of Golf), gespeeld met echte kaarten. Vul spelers in, noteer per ronde de punten of tik de kaarten aan, en zie wie de laagste score heeft. Een ranking met statistieken houdt over alle potjes bij wie het vaakst wint. Rode achtergrond met de spelers als witte speelkaarten. Scorebord, scoreblok, score keeper.">
+<meta name="claude:search" content="Puntenteller voor het kaartspel Cambio (ook Cabo of Golf), gespeeld met echte kaarten. Vul spelers in, noteer per ronde de punten of tik de kaarten aan, en zie wie de laagste score heeft. Een ranking met statistieken houdt over alle potjes bij wie het vaakst wint. In de sfeer van een reis door Chili en Argentinië: bergtoppen bij zonsopkomst boven een blauw meer, met de spelers als witte speelkaarten. Scorebord, scoreblok, score keeper.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Zilla+Slab:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Alegreya:wght@800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#c4122f,#4a0a17);--deep:light-dark(#a00d25,#360610);--card:light-dark(#fff,#24191b);--ink:light-dark(#1b1416,#f8eeee);--mute:light-dark(#6a5a5d,#bda9ac);--red:light-dark(#c4122f,#ff8092);--line:light-dark(#e6dcdd,#46363a);--soft:light-dark(#f8efef,#33262a);--gold:#ffd23f}
+:root{color-scheme:light dark;--bg:light-dark(#0f5a70,#08262f);--deep:light-dark(#0a4356,#051a21);--card:light-dark(#fff,#12333d);--ink:light-dark(#12262d,#eef7f8);--mute:light-dark(#52676e,#a5bfc6);--red:light-dark(#d0291c,#ff8a73);--line:light-dark(#d8e3e5,#2b4f5a);--soft:light-dark(#e9f2f3,#1d434f);--gold:#ffc83d;--s1:light-dark(#14456b,#071a2c);--s2:light-dark(#e2705a,#8a3f3d);--s3:light-dark(#ffc98a,#d98a55);--far:light-dark(#c96a63,#5f3139);--rock:light-dark(#a8483f,#4d232b);--lit:light-dark(#ff9d6b,#c9694c);--snow:light-dark(#fff3e6,#e6cdbf);--hill:light-dark(#5d3445,#2a1722);--front:light-dark(#0a3444,#04151b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;min-height:100vh;color:#fff;font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;background:repeating-linear-gradient(45deg,transparent 0 14px,var(--deep) 14px 15px),repeating-linear-gradient(-45deg,transparent 0 14px,var(--deep) 14px 15px),var(--bg)}
+body{margin:0;min-height:100vh;color:#fff;font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;background:var(--bg)}
 main{max-width:1000px;margin:auto;padding:24px 16px 110px}
-h1,h2,.pt,.rk{font-family:"Zilla Slab",Georgia,serif;line-height:1.05;margin:0}
+h1,h2,.pt,.rk{font-weight:800!important;font-variant-numeric:lining-nums;font-family:Alegreya,Georgia,serif;line-height:1.05;margin:0}
 h1{font-size:clamp(34px,7vw,50px)}h2{font-size:25px}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
-header p{margin:4px 0 0}
+.scene{position:relative;overflow:hidden;background:var(--s1)}.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.belt{height:18px;background:#d0291c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18'%3E%3Cpath d='M0 0h36v2H0zM0 16h36v2H0z' fill='%23ffc83d'/%3E%3Cpath d='M18 3l3 3h3l0 3-3 3-3 3-3-3-3-3V6h3z' fill='%23fff'/%3E%3Cpath d='M18 6.500l2.500 2.500-2.500 2.500-2.500-2.500z' fill='%230a4356'/%3E%3Cpath d='M0 5l4 4-4 4zM36 5l-4 4 4 4z' fill='%23ffc83d'/%3E%3C/svg%3E") center/36px 18px}
+header{position:relative;max-width:1000px;margin:auto!important;padding:22px 16px clamp(190px,27vw,270px);color:#fff;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:20px}
+header button{flex:none}header p{margin:4px 0 0}.ic{width:48px;height:48px;margin:-4px -6px 0 0;padding:4px;border-radius:50%;background:light-dark(transparent,#d5e6e9)}.pt,.rk{font-family:Figtree,system-ui,sans-serif;font-weight:700!important}
 button,input{font:inherit;color:inherit}
 button{min-height:44px;padding:8px 16px;border:0;border-radius:10px;font-weight:700;cursor:pointer;background:var(--soft);color:var(--ink)}
 button.go{background:var(--gold);color:#1b1416}
@@ -54,17 +56,36 @@ dialog::backdrop{background:#000a}
 .set input{text-align:center}
 #toast{position:fixed;left:16px;right:16px;bottom:96px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#1b1416;color:#fff;border-radius:12px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center}
 nav{display:flex;gap:8px;margin-bottom:20px}nav button{flex:1;background:var(--deep);color:#fff}nav button[aria-current=page]{background:var(--card);color:var(--ink)}
-.rank{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
-.rank>.no{font:700 40px/1 "Zilla Slab",Georgia,serif;font-variant-numeric:lining-nums}.rank:first-child{border:0}.rank:first-child>.no{color:var(--red)}
-.rank>.w{text-align:right;font:700 34px/1 "Zilla Slab",Georgia,serif;font-variant-numeric:lining-nums}.rank>.w small{display:block;font:400 14px/1.4 Figtree,system-ui,sans-serif;color:var(--mute)}
+.nm .ic{padding:2px;width:32px;height:32px;margin:0 6px 0 0;vertical-align:middle}.rank{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.rank>.no{font:700 36px/1 Figtree,system-ui,sans-serif;font-variant-numeric:lining-nums}.rank:first-child{border:0}.rank:first-child>.no{color:var(--red)}
+.rank>.w{text-align:right;font:700 32px/1 Figtree,system-ui,sans-serif;font-variant-numeric:lining-nums}.rank>.w small{display:block;font:400 14px/1.4 Figtree,system-ui,sans-serif;color:var(--mute)}
 .form{display:flex;gap:4px;margin-top:6px}.form i{width:16px;height:22px;border-radius:3px;border:1.5px solid var(--mute)}.form i.y{background:var(--gold);border-color:var(--gold)}
 .flt{margin:14px 0 6px}.flt button[aria-pressed=true]{background:var(--gold);color:#1b1416}
 #stats th:first-child,#stats td:first-child{white-space:normal;min-width:118px;max-width:190px;padding-right:12px;font-weight:400}#stats th{max-width:100px}
 #log li{display:flex;gap:10px;align-items:center}#log li div{flex:1}
 ul{list-style:none;margin:10px 0 0;padding:0}li{padding:8px 0;border-top:1px solid var(--line)}
 </style></head><body>
+<div class="scene"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="g1" x2="0" y2="1"><stop offset=".12" style="stop-color:var(--s1)"/><stop offset=".55" style="stop-color:var(--s2)"/><stop offset=".85" style="stop-color:var(--s3)"/></linearGradient><linearGradient id="g2" x2="0" y2="1"><stop style="stop-color:var(--s2)"/><stop offset=".5" style="stop-color:var(--bg)"/></linearGradient></defs>
+<path fill="url(#g1)" d="M0 0h1200v420H0z"/>
+<circle cx="622" cy="262" r="46" fill="#ffe08a"/><circle cx="622" cy="262" r="72" fill="#ffe08a" opacity=".25"/>
+<path fill="var(--far)" d="M0 300 70 262 150 280 230 236 300 268 380 232 470 270 560 262 640 288 700 258 780 270 880 222 960 262 1050 226 1130 262 1200 240V350H0z"/>
+<path fill="var(--rock)" d="M330 345 372 290 402 276 414 196 428 178 440 190 448 262 460 254 468 158 482 138 497 152 504 250 518 258 526 190 540 172 553 186 562 282 600 310 640 345z"/>
+<path fill="var(--lit)" d="M428 178 440 190 448 262 436 280 424 262zM482 138 497 152 504 250 494 284 480 250zM540 172 553 186 562 282 548 292 536 252zM562 282 600 310 640 345H575L556 312z"/>
+<path fill="var(--snow)" d="M372 290 402 276 424 288 448 268 470 290 504 262 526 284 562 282 582 297 560 302 540 296 520 306 496 292 470 306 446 288 420 306 396 294 366 304z"/>
+<path fill="var(--rock)" d="M640 345 690 296 716 286 736 232 752 244 772 176 790 142 806 128 826 158 838 206 854 192 872 240 888 250 906 290 950 316 984 345z"/>
+<path fill="var(--lit)" d="M806 128 826 158 838 206 830 262 846 306 812 276 804 210zM854 192 872 240 888 250 906 290 950 316 984 345H904L874 300 862 250z"/>
+<path fill="var(--snow)" d="M690 296 716 286 742 262 760 284 786 252 808 282 834 266 856 288 884 270 906 290 924 300 900 304 876 298 852 308 826 292 800 306 776 290 748 306 722 298 684 306z"/>
+<path fill="var(--hill)" d="M0 312Q110 280 230 318T470 338Q600 326 720 340T960 322Q1080 296 1200 314V372H0z"/>
+<path fill="url(#g2)" d="M0 350H1200V420H0z"/>
+<g fill="var(--s3)" opacity=".55"><path d="M560 356h124v3H560zM580 366h84v3h-84zM600 376h46v3h-46z"/></g>
+<path fill="var(--front)" d="M0 372Q180 340 360 384T560 420H0zM1200 366Q1040 352 900 388T720 420H1200z"/>
+<g fill="none" stroke="var(--front)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M150 372V232M150 318H116V276M150 300H186V256M262 376V296M262 344H242V320M262 332H282V310"/></g>
+<g transform="translate(-95 0)" fill="var(--front)"><path d="M770 398V352Q768 330 790 328H826Q834 326 838 312L846 286 842 274 850 280 853 272 857 281Q872 284 873 290 870 296 858 295L852 332Q850 350 842 354V398H835L833 360H792L786 368 782 398H776L774 370zM770 334 762 344 766 350 774 342z"/></g>
+<g fill="var(--front)"><path d="M668 196Q640 176 612 184L600 178 606 187 598 190 612 193Q640 192 660 208L672 214 684 208Q704 192 732 193L746 190 738 187 744 178 732 184Q704 176 676 196L672 192z" transform="translate(166 60) scale(.72)"/></g>
+</svg>
+<header><div><h1>Cambio</h1><p><b>Chili &amp; Argentinië</b></p><p id="sub"></p></div><button id="opt">Regels en punten</button></header></div><div class="belt"></div>
 <main>
-<header><div><h1>Cambio</h1><p id="sub"></p></div><button id="opt">Regels en punten</button></header>
 <nav aria-label="Onderdelen"><button id="t0">Potje</button><button id="t1">Ranking</button></nav>
 <section id="setup" class="panel"><h2>Wie doen er mee?</h2><p>Vul 2 tot 10 namen in. Je kunt ze later nog aanpassen.</p><div id="names"></div><div class="row"><button id="addn">Speler erbij</button><button id="start" class="go">Begin met tellen</button></div><p id="serr" class="err" role="alert"></p></section>
 <section id="game"><div id="end" role="status"></div><div id="cards"></div>
@@ -137,7 +158,7 @@ function board(){
  const A=Object.entries(G).map(([id,g])=>({...g,id})).sort((a,b)=>a.at-b.at),now=new Date();
  const F=flt==='ten'?A.slice(-10):flt==='month'?A.filter(g=>{const d=new Date(g.at);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()}):A,L=calc(F);
  $('flt').innerHTML=[['all','Alles'],['month','Deze maand'],['ten','Laatste 10']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${k===flt}">${t}</button>`).join('');$('flt').hidden=!A.length;
- $('rank').innerHTML=L.length?L.map(m=>`<div class="rank"><span class="no">${1+L.findIndex(x=>x.w===m.w&&x.avg===m.avg)}</span><div><div class="nm">${esc(m.name)}</div><div class="form" role="img" aria-label="Laatste potjes: ${m.form.slice(-8).map(w=>w?'gewonnen':'niet gewonnen').join(', ')}">${m.form.slice(-8).map(w=>`<i class="${w?'y':''}"></i>`).join('')}</div></div><div class="w">${m.w}<small>${m.w===1?'potje':'potjes'} gewonnen</small></div></div>`).join('')
+ $('rank').innerHTML=L.length?L.map(m=>`<div class="rank"><span class="no">${1+L.findIndex(x=>x.w===m.w&&x.avg===m.avg)}</span><div><div class="nm">${pic(m.name)}${esc(m.name)}</div><div class="form" role="img" aria-label="Laatste potjes: ${m.form.slice(-8).map(w=>w?'gewonnen':'niet gewonnen').join(', ')}">${m.form.slice(-8).map(w=>`<i class="${w?'y':''}"></i>`).join('')}</div></div><div class="w">${m.w}<small>${m.w===1?'potje':'potjes'} gewonnen</small></div></div>`).join('')
   :`<p>${A.length?'Deze maand is er nog geen potje afgerond.':live==='wait'?'Ranking laden…':'Nog geen afgeronde potjes. Een potje telt mee zodra iemand de puntengrens haalt, of als je op Nieuw potje tikt.'}</p>`;
  $('rnote').textContent=(L.length?'De meeste gewonnen potjes staat bovenaan. Bij gelijk telt het laagste gemiddelde per ronde. De kaartjes zijn de laatste potjes, geel is gewonnen. ':'')+({local:'De ranking wordt alleen in deze browser bewaard.',slow:'De opslag reageert niet. Dit kan verouderd zijn.',fail:Object.keys(P).length?'Niet alles is opgeslagen. Je laatste wijzigingen staan alleen in deze browser.':'De opslag is niet bereikbaar. Dit kan verouderd zijn.'}[live]||'');
  $('sp').hidden=!L.length;
@@ -150,6 +171,16 @@ $('t0').onclick=()=>go(0);$('t1').onclick=()=>go(1);addEventListener('hashchange
 $('flt').onclick=e=>{const b=e.target.closest('[data-f]');if(b){flt=b.dataset.f;board();$('flt').querySelector(`[data-f="${flt}"]`).focus()}};
 $('more').onclick=()=>{all=true;board()};
 $('log').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del,g=G[id];keep('Potje verwijderd uit de ranking',()=>put(id,g));put(id,null);board()};
+// Reisplaatjes, een per speler
+const IC=[
+['pinguïn','<path fill="#17323b" d="M24 4c9 0 12 7 12 15 4 5 5 10 4 14l-5-4c0 8-4 13-11 13S13 37 13 29l-5 4c-1-4 0-9 4-14 0-8 3-15 12-15z"/><path fill="#fff" d="M24 17c6 0 8 5 8 11 0 7-3 11-8 11s-8-4-8-11c0-6 2-11 8-11z"/><path fill="#fff" d="M16 13c1-4 4-5 5-3s-1 6-3 7-3-1-2-4zM32 13c-1-4-4-5-5-3s1 6 3 7 3-1 2-4z"/><circle cx="19.500" cy="12.500" r="1.500" fill="#17323b"/><circle cx="28.500" cy="12.500" r="1.500" fill="#17323b"/><path fill="#ff9d2e" d="M21 15h6l-3 5zM14 41h8v3h-9zM26 41h8l1 3h-9z"/>'],
+['cactus','<path fill="none" stroke="#2f8a57" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M24 39V11M24 30H12V20M24 25H36V15"/><path fill="none" stroke="#8fd0a0" stroke-width="1.500" stroke-linecap="round" d="M24 36V11M12 27v-7M36 22v-7"/><path fill="#d0291c" d="M24 2l2 3 4 0-2 4h-8l-2-4 4 0z"/><path fill="#d98a4b" d="M8 39h32v5H8z"/>'],
+['condor','<path fill="#26333a" d="M24 17C18 9 10 8 1 11l5 2-4 2 6 2-3 3 7 1-1 3 8 0 2 7-3 7 6-3 6 3-3-7 2-7 8 0-1-3 7-1-3-3 6-2-4-2 5-2c-9-3-17-2-23 6z"/><path fill="#fff" d="M19 18h10l-1 4h-8zM9 15l9 4-1 2-8-3zM39 15l-9 4 1 2 8-3z"/><circle cx="24" cy="14" r="4" fill="#d0574a"/><path fill="#ffc83d" d="M22.500 16h3L24 20z"/>'],
+['zon','<g fill="#f5a81c">'+[0,45,90,135,180,225,270,315].map(a=>`<path d="M20 14L24 1l4 13z" transform="rotate(${a} 24 24)"/>`).join('')+'</g><circle cx="24" cy="24" r="11" fill="#ffc83d"/><path fill="none" stroke="#7a4a08" stroke-width="1.800" stroke-linecap="round" d="M19 22h2M27 22h2M20 28q4 3 8 0M24 23v3"/>'],
+['bergen','<path fill="#a8483f" d="M2 42 10 26 13 12 17 9l3 15 3-19 4-3 4 20 3-9 3 2 3 13 6 14z"/><path fill="#ff9d6b" d="M17 9l3 15-2 6zM27 2l4 20-3 7zM37 15l3 13 6 14H36z"/><path fill="#fff" d="M8 30l6-4 5 4 5-5 5 4 6-3 6 4-6 2-5-1-6 3-5-3-6 2z"/>'],
+['wijn','<path fill="#dfeaec" d="M13 4h22c2 13-1 21-9 22v13h7v4H15v-4h7V26C14 25 11 17 13 4z"/><path fill="#8d1b3d" d="M13.500 12h21c0 7-3 11-10.500 11S13.500 19 13.500 12z"/>']];
+const icon=i=>`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true">${IC[i%IC.length][1]}</svg>`;
+const pic=n=>{const i=S.players.findIndex(p=>p.name.toLowerCase()===String(n).trim().toLowerCase());return i<0?'':icon(i)};
 function names(){$('names').innerHTML=S.names.map((n,i)=>`<div class="row n" style="margin-bottom:8px"><input id="n${i}" data-i="${i}" maxlength="20" autocomplete="off" aria-label="Naam speler ${i+1}" placeholder="Speler ${i+1}" value="${esc(n)}"><button class="sq" data-x="${i}" aria-label="Speler ${i+1} weghalen" ${S.names.length<3?'disabled hidden':''}>✕</button></div>`).join('');$('addn').hidden=S.names.length>=10}
 function draw(){
  save();const su=S.setup,R=S.rounds,L=S.set.limit;
@@ -159,10 +190,10 @@ function draw(){
  $('sub').textContent=su?'Punten bijhouden, de laagste score wint':(R.length?R.length+(R.length===1?' ronde':' rondes')+' gespeeld':'Nog geen rondes gespeeld')+(L?', tot '+L+' punten':'');
  if(su){names();return}
  const b=best(),T=S.players.map((p,i)=>({...p,i,t:tot(p.id)})).sort((x,y)=>x.t-y.t||x.i-y.i),done=L>0&&R.length&&T.at(-1).t>=L;
- $('end').hidden=!done;$('end').innerHTML=done?`<h2>${esc(listNames(b.w))} ${b.w.length>1?'winnen':'wint'} met ${b.m} ${b.m===1?'punt':'punten'}</h2>De grens van ${L} is bereikt en het potje telt mee in de ranking. Begin een nieuw potje of speel gewoon door.`:'';
+ $('end').hidden=!done;$('end').innerHTML=done?`<h2>¡Vamos! ${esc(listNames(b.w))} ${b.w.length>1?'winnen':'wint'} met ${b.m} ${b.m===1?'punt':'punten'}</h2>De grens van ${L} is bereikt en het potje telt mee in de ranking. Begin een nieuw potje of speel gewoon door.`:'';
  const last=R.at(-1);
- $('cards').innerHTML=T.map(p=>{const rk=1+T.filter(q=>q.t<p.t).length,s='♠♥♣♦'[p.i%4],l=last&&p.id in last.s?pts(last,p.id):null;
-  return `<article class="pc ${R.length&&rk===1?'top':''}"><div class="rk ${p.i%2?'r':''}"><span>${R.length?rk+'e':''}</span><span aria-hidden="true">${s}</span></div><div class="pt">${p.t}</div><div class="nm">${esc(p.name)}</div><div class="sm">${l===null?'Nog geen punten':'Laatste ronde '+(l>0?'+':'')+l}</div>${L?`<div class="bar"><i style="width:${Math.max(0,Math.min(100,p.t/L*100))}%"></i></div>`:''}</article>`}).join('');
+ $('cards').innerHTML=T.map(p=>{const rk=1+T.filter(q=>q.t<p.t).length,l=last&&p.id in last.s?pts(last,p.id):null;
+  return `<article class="pc ${R.length&&rk===1?'top':''}"><div class="rk"><span>${R.length?rk+'e':''}</span>${icon(p.i)}</div><div class="pt">${p.t}</div><div class="nm">${esc(p.name)}</div><div class="sm">${l===null?'Nog geen punten':'Laatste ronde '+(l>0?'+':'')+l}</div>${L?`<div class="bar"><i style="width:${Math.max(0,Math.min(100,p.t/L*100))}%"></i></div>`:''}</article>`}).join('');
  $('rhint').textContent=R.length?'Tik op een rondenummer om die ronde te verbeteren. Geel is wie Cambio riep.':'Speel een ronde en vul daarna de punten in.';
  $('tbl').innerHTML=R.length?`<table><thead><tr><th scope="col">Ronde</th>${S.players.map(p=>`<th scope="col">${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${R.map((r,i)=>`<tr><td><button data-r="${i}" aria-label="Ronde ${i+1} aanpassen">${i+1}</button></td>${S.players.map(p=>`<td>${p.id in r.s?`<span class="${r.c===p.id?'cb':''}">${pts(r,p.id)}</span>`:'–'}</td>`).join('')}</tr>`).reverse().join('')}</tbody></table>`:'';
  $('again').hidden=!R.length;$('add').textContent=`Ronde ${R.length+1} invullen`;
