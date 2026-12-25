@@ -158,7 +158,7 @@ footer p{margin:0;padding:0 16px 22px;text-align:center;background:#03202b;font-
 <svg class="glim" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path style="fill:var(--sun)" opacity=".7" d="M556 354h132v3H556zM578 363h88v3h-88zM594 372h54v3h-54zM606 381h30v2h-30zM420 360h40v2h-40zM470 370h26v2h-26z"/></svg>
 <svg class="cl c1" viewBox="0 0 170 40" aria-hidden="true"><path d="M8 34q-4-12 14-12 8-14 30-10 14-14 38-4 14-6 24 6 22-4 28 12 20 0 20 8z"/></svg><svg class="cl c2" viewBox="0 0 170 40" aria-hidden="true"><path d="M8 34q-4-12 14-12 8-14 30-10 14-14 38-4 14-6 24 6 22-4 28 12 20 0 20 8z"/></svg>
 <svg class="condor" viewBox="596 174 154 42" aria-hidden="true"><path d="M668 196Q640 176 612 184L600 178 606 187 598 190 612 193Q640 192 660 208L672 214 684 208Q704 192 732 193L746 190 738 187 744 178 732 184Q704 176 676 196L672 192z"/></svg>
-<header><div><h1>Cambio</h1><p><b>Chili &amp; Argentinië</b></p><p id="sub"></p></div><button id="opt"><svg class="u" aria-hidden="true"><use href="#i-gear"/></svg>Regels</button></header></div><div class="belt"></div>
+<header><div><h1>Cambio</h1><p id="sub"></p></div><button id="opt"><svg class="u" aria-hidden="true"><use href="#i-gear"/></svg>Regels</button></header></div><div class="belt"></div>
 <main>
 <nav id="nav" aria-label="Onderdelen"><button id="t0"><svg class="u" aria-hidden="true"><use href="#i-cards"/></svg>Potje</button><button id="t1"><svg class="u" aria-hidden="true"><use href="#i-peak"/></svg>Ranking</button></nav>
 <section id="setup" class="panel"><h2>Wie doen er mee?</h2><p>Vul 2 tot 10 namen in. Je kunt ze later nog aanpassen.</p><div id="names"></div><div class="row"><button id="addn"><svg class="u" aria-hidden="true"><use href="#i-plus"/></svg>Speler erbij</button><button id="start" class="go">Begin met tellen</button></div><p id="serr" class="err" role="alert"></p></section>
@@ -283,7 +283,7 @@ function draw(){
  $('nav').className=view?'v1':'';$('t0').setAttribute('aria-current',view?'false':'page');$('t1').setAttribute('aria-current',view?'page':'false');
  $('board').hidden=!view;$('setup').hidden=view||!su;$('game').hidden=$('dock').hidden=!!view||su;if(view){$('sub').textContent='Wie wint het vaakst?';board();return}
  $('start').textContent=S.players.length?'Klaar':'Begin met tellen';
- $('sub').textContent=su?'Punten bijhouden, de laagste score wint':(R.length?R.length+(R.length===1?' ronde':' rondes')+' gespeeld':'Nog geen rondes gespeeld')+(L?', tot '+L+' punten':'');
+ $('sub').textContent=su?'':(R.length?R.length+(R.length===1?' ronde':' rondes')+' gespeeld':'Nog geen rondes gespeeld')+(L?', tot '+L+' punten':'');
  if(su){names();return}
  const b=best(),T=S.players.map((p,i)=>({...p,i,t:tot(p.id)})).sort((x,y)=>x.t-y.t||x.i-y.i),done=L>0&&R.length&&T.at(-1).t>=L;
  $('end').hidden=!done;$('end').innerHTML=done?`${icon(S.players.findIndex(p=>p.name===b.w[0]))}<div><h2>¡Vamos! ${esc(listNames(b.w))} ${b.w.length>1?'winnen':'wint'} met ${b.m} ${b.m===1?'punt':'punten'}</h2><p>De grens van ${L} is bereikt en het potje telt mee in de ranking. Begin een nieuw potje of speel gewoon door.</p></div>`:'';
